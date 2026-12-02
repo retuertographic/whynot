@@ -8,8 +8,12 @@ import type { NextConfig } from "next";
 const staticExport = process.env.STATIC_EXPORT === "1";
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
-const nextConfig: NextConfig = staticExport
-  ? { output: "export", basePath, trailingSlash: true, images: { unoptimized: true } }
-  : { output: "standalone" };
+const nextConfig: NextConfig = {
+  ...(staticExport
+    ? { output: "export", basePath, trailingSlash: true, images: { unoptimized: true } }
+    : { output: "standalone" }),
+  // ~5 KB of CSS (gzip): inline it so the first paint needs no extra request.
+  experimental: { inlineCss: true },
+};
 
 export default nextConfig;

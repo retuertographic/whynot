@@ -74,23 +74,35 @@ export const bookInside = [
   "A 15-minute room audit you can do with your phone in hand",
 ];
 
-export type LightboxImage = { src: string; alt: string };
+/** Full-size image shown in the lightbox (AVIF with WebP fallback). */
+export type LightboxImage = { avif: string; webp: string; alt: string };
 
 export const bookSpreads: LightboxImage[] = [
   {
-    src: asset("look-inside.webp"),
+    avif: asset("look-inside-2576.avif"),
+    webp: asset("look-inside-2576.webp"),
     alt: "The Expensive Look: book and inside pages with diagrams and before/after examples",
   },
 ];
 
 export const makeovers = [
-  { n: "05", alt: "Living room makeover, before and after" },
-  { n: "07", alt: "Living room with fireplace makeover, before and after" },
-  { n: "03", alt: "Dining room makeover, before and after" },
+  {
+    n: "05",
+    alt: "Living room makeover, before and after: same sofa, same walls, the right proportions",
+  },
+  {
+    n: "07",
+    alt: "Living room with fireplace makeover, before and after: same fireplace, same window, now it has character",
+  },
+  {
+    n: "03",
+    alt: "Dining room makeover, before and after: same chairs, same tiles, dinner is served. No renovation",
+  },
 ];
 
 export const makeoverImages: LightboxImage[] = makeovers.map((m) => ({
-  src: asset(`makeover-${m.n}.webp`),
+  avif: asset(`makeover-${m.n}-1080.avif`),
+  webp: asset(`makeover-${m.n}-1080.webp`),
   alt: m.alt,
 }));
 

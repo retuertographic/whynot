@@ -3,7 +3,7 @@ name: CI
 on:
   push:
     branches:
-      - master
+      - claude/laughing-cori-nh0f4z
   pull_request:
     branches:
       - master

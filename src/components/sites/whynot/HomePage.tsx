@@ -1,8 +1,7 @@
-/* eslint-disable @next/next/no-img-element -- static export: images are pre-optimised files */
 import { Container } from "./Container";
-import { HeroVideo } from "./HeroVideo";
-import { LightboxProvider, ZoomButton } from "./Lightbox";
+import { HeroMedia, Lightbox, ZoomButton } from "./Interactive";
 import { Wordmark } from "./Logo";
+import { Picture } from "./Picture";
 import {
   BOOK_HREF,
   EMAIL,
@@ -12,7 +11,6 @@ import {
   INSTAGRAM_URL,
   WHATSAPP_DISPLAY,
   WHATSAPP_HREF,
-  asset,
   bookInside,
   bookSpreads,
   external,
@@ -33,24 +31,25 @@ function SectionIntro({ label, title }: { label: string; title: string }) {
   );
 }
 
-export function SiteHeader() {
+/** `base` prefixes the in-page anchors when the header is used outside the home page. */
+export function SiteHeader({ base = "" }: { base?: string }) {
   return (
     <header className="border-b border-ink/10 bg-white">
       <Container className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-4">
-        <a href="#top" className="flex items-center gap-3" aria-label="WhyNot Interior Design, back to the top">
+        <a href={`${base}#top`} className="flex items-center gap-3" aria-label="WhyNot Interior Design, back to the top">
           <Wordmark />
         </a>
         <nav aria-label="Main">
           <ul className="label flex flex-wrap items-center gap-x-6 gap-y-2">
             {nav.map((n) => (
               <li key={n.href}>
-                <a href={n.href} className="link">
+                <a href={`${base}${n.href}`} className="link">
                   {n.label}
                 </a>
               </li>
             ))}
             <li>
-              <a href="#contact" className="btn-dark">
+              <a href={`${base}#contact`} className="btn-dark">
                 Contact
               </a>
             </li>
@@ -88,7 +87,7 @@ export function SiteFooter() {
             </a>
           </p>
           <p className="mt-4 text-ink/70">Legal notice and privacy notice: coming soon.</p>
-          <p className="mt-2 text-ink/70">© 2026 WhyNot Interior Design · Tenerife, Spain</p>
+          <p className="mt-2 text-ink/70">© {new Date().getFullYear()} WhyNot Interior Design · Tenerife, Spain</p>
         </div>
       </Container>
     </footer>
@@ -97,7 +96,7 @@ export function SiteFooter() {
 
 export function HomePage() {
   return (
-    <LightboxProvider>
+    <>
       <SiteHeader />
       <main>
         <section id="top" className="on-dark bg-ink text-white">
@@ -118,7 +117,7 @@ export function HomePage() {
                 </a>
               </div>
             </div>
-            <HeroVideo />
+            <HeroMedia />
           </Container>
         </section>
 
@@ -180,17 +179,15 @@ export function HomePage() {
                         label={`Open larger: ${m.alt}`}
                         className="block w-full cursor-zoom-in"
                       >
-                        <picture>
-                          <source srcSet={asset(`makeover-${m.n}-small.webp`)} type="image/webp" />
-                          <img
-                            src={asset(`makeover-${m.n}.jpg`)}
-                            alt={m.alt}
-                            width={540}
-                            height={960}
-                            loading="lazy"
-                            className="h-auto w-full rounded-2xl border border-ink/10"
-                          />
-                        </picture>
+                        <Picture
+                          name={`makeover-${m.n}`}
+                          widths={[540]}
+                          sizes="(min-width: 640px) 33vw, 80vw"
+                          alt={m.alt}
+                          width={540}
+                          height={960}
+                          className="h-auto w-full rounded-2xl border border-ink/10"
+                        />
                       </ZoomButton>
                       <figcaption className="label mt-3 text-ink/70">Makeover {m.n} · concept render</figcaption>
                     </figure>
@@ -209,12 +206,13 @@ export function HomePage() {
                   aria-hidden="true"
                   className="absolute inset-0 bg-[radial-gradient(closest-side,#efe7dc,transparent)]"
                 />
-                <img
-                  src={asset("book-cover.webp")}
+                <Picture
+                  name="book-cover"
+                  widths={[450, 900]}
+                  sizes="(min-width: 640px) 450px, 70vw"
                   alt="The Expensive Look by Kate WhyNot, book cover"
                   width={900}
                   height={1250}
-                  loading="lazy"
                   className="relative mx-auto block h-auto w-[70vw] max-w-[450px] sm:w-full"
                 />
               </div>
@@ -232,12 +230,13 @@ export function HomePage() {
                 </ul>
                 <h3 className="label mt-8 text-ink/70">Look inside</h3>
                 <ZoomButton set="book" label="Open the book spreads larger" className="mt-3 block w-full cursor-zoom-in">
-                  <img
-                    src={asset("look-inside-small.webp")}
+                  <Picture
+                    name="look-inside"
+                    widths={[1000]}
+                    sizes="(min-width: 1024px) 560px, 90vw"
                     alt={bookSpreads[0].alt}
                     width={1000}
                     height={614}
-                    loading="lazy"
                     className="h-auto w-full rounded-lg border border-ink/15 bg-white"
                   />
                 </ZoomButton>
@@ -262,12 +261,13 @@ export function HomePage() {
 
         <section id="about" className="pb-16 md:pb-24">
           <Container className="grid gap-10 lg:grid-cols-2 lg:items-start lg:gap-16">
-            <img
-              src={asset("kateryna-portrait.jpg")}
+            <Picture
+              name="kateryna-portrait"
+              widths={[480, 960]}
+              sizes="(min-width: 1280px) 560px, (min-width: 1024px) 45vw, 90vw"
               alt="Portrait of Kate, interior designer and founder of WhyNot"
               width={960}
               height={1280}
-              loading="lazy"
               className="aspect-[4/5] w-full rounded-2xl border border-ink/10 object-cover object-[50%_20%]"
             />
             <div>
@@ -334,6 +334,7 @@ export function HomePage() {
         </section>
       </main>
       <SiteFooter />
-    </LightboxProvider>
+      <Lightbox />
+    </>
   );
 }
