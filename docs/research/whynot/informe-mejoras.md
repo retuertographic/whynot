@@ -1,7 +1,7 @@
 # Informe de mejoras — nueva web de WhyNot Interior Design frente a la versión original
 
 - Versión original: https://whynotinteriordesign.com (React 19 + Vite, renderizada en el navegador, Cloudflare)
-- Versión nueva: https://retuertographic.github.io/whynot/ (Next.js exportado como HTML estático, GitHub Pages)
+- Versión nueva: https://whynot.retuertographicdesign.com (también https://retuertographic.github.io/whynot/; Next.js exportado como HTML estático, GitHub Pages)
 - Fecha de medición: 2 de diciembre de 2026
 
 ## Metodología
@@ -9,9 +9,7 @@
 Chromium (Playwright), sin caché, en escritorio (1440×900) y en móvil emulado (390×844, pantalla 3×,
 red limitada a 1,6 Mbit/s con 150 ms de latencia y CPU 4× más lenta). Tres pases; se muestra la mediana.
 "Peso total" es lo descargado tras recorrer la página entera (imágenes diferidas y vídeo incluidos).
-La versión nueva se midió con el build de producción servido en local, porque GitHub Pages aún no está
-activado en el repositorio: en escritorio el tiempo de respuesta del servidor (TTFB) no es comparable;
-en móvil la latencia simulada de 150 ms domina en ambos casos. Son mediciones de laboratorio
+Ambas versiones se midieron en su URL pública (la nueva en GitHub Pages). Son mediciones de laboratorio
 orientativas, no datos de visitas reales.
 
 ## 1. Resumen
@@ -23,26 +21,28 @@ navegador**: el HTML que reciben Google, las IA y las redes sociales es una pág
 La nueva web mantiene el diseño y el texto idénticos (comparados píxel a píxel a 1440 y 390 px) y:
 
 - entrega **todo el contenido en el HTML** (0 → 3.987 caracteres legibles sin JavaScript, con su `<h1>`);
-- pesa **un 40–45 % menos** al recorrerla entera y usa **un 97 % menos de JavaScript** (75 → 2 KB);
-- muestra el contenido principal en móvil **3 veces antes** (LCP 1,69 → 0,56 s) y sin saltos (CLS 0,025 → 0);
+- pesa **un 39–44 % menos** al recorrerla entera y usa **un 97 % menos de JavaScript** (75 → 2 KB);
+- muestra el contenido principal **2,5 veces antes** en escritorio y en móvil (LCP 0,29 → 0,12 s y 1,69 → 0,66 s) y sin saltos (CLS 0,025 → 0);
 - añade imagen para compartir, datos estructurados, sitemap con imágenes, `llms.txt` y una página 404 real.
 
 ## 2. Rendimiento (mediana de 3 pases)
 
 | Medida | Original | Nueva web |
 |---|---|---|
-| Peso total al recorrer la página · escritorio | 1,46 MB | **0,81 MB** (−45 %) |
-| Peso total al recorrer la página · móvil | 1,14 MB | **0,69 MB** (−40 %) |
-| Peso de la carga inicial · escritorio | 1,36 MB | **0,77 MB** |
+| Peso total al recorrer la página · escritorio | 1,46 MB | **0,82 MB** (−44 %) |
+| Peso total al recorrer la página · móvil | 1,14 MB | **0,70 MB** (−39 %) |
+| Peso de la carga inicial · escritorio | 1,36 MB | **0,78 MB** |
 | Peso de la carga inicial · móvil | 0,66 MB | **0,44 MB** |
 | JavaScript | 75 KB (React completo) | **2 KB** |
 | HTML + CSS | 2 KB + 6 KB (HTML vacío) | **11 KB** (página completa, CSS incluido) |
-| Primer contenido visible (FCP) · móvil | 0,97 s | **0,39 s** |
-| Contenido principal visible (LCP) · móvil | 1,69 s | **0,56 s** |
+| Respuesta del servidor (TTFB) · escritorio / móvil | 0,07 / 0,17 s | **0,05 / 0,21 s** |
+| Primer contenido visible (FCP) · escritorio | 0,23 s | **0,12 s** |
+| Contenido principal visible (LCP) · escritorio | 0,29 s | **0,12 s** |
+| Primer contenido visible (FCP) · móvil | 0,97 s | **0,45 s** |
+| Contenido principal visible (LCP) · móvil | 1,69 s | **0,66 s** |
 | Estabilidad visual (CLS) · móvil | 0,025 | **0,000** |
-| LCP · escritorio | 0,29 s | < 0,1 s (servidor local, no comparable) |
 
-Desglose del peso total en escritorio: vídeo 797 → 524 KB, imágenes 546 → 237 KB,
+Desglose del peso total en escritorio: vídeo 797 → 525 KB, imágenes 546 → 241 KB,
 JavaScript 75 → 2 KB, fuentes 38 → 37 KB.
 
 ### Optimizaciones aplicadas
@@ -96,8 +96,8 @@ JavaScript 75 → 2 KB, fuentes 38 → 37 KB.
 
 ## 7. Pendiente y limitaciones
 
-- **Publicación**: activar GitHub Pages en el repositorio (Settings → Pages → Source: GitHub Actions).
-  Después se repetirán las mediciones sobre la URL pública.
+- **Subdominio**: añadir en el DNS de retuertographicdesign.com un registro CNAME `whynot` →
+  `retuertographic.github.io` y fijar el dominio en Settings → Pages.
 - **Dominio y cabeceras**: lo ideal es publicar la nueva versión en el Cloudflare actual de
   whynotinteriordesign.com (Cloudflare Pages), que conserva sus cabeceras de seguridad y permite caché
   larga; canonical, sitemap y llms.txt se actualizan solos con la URL.

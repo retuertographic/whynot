@@ -131,7 +131,7 @@ ol.steps li::before { content: counter(s); position: absolute; left: 0; top: -.4
   <p class="lead">Comparativa de la nueva web frente a la versión original de whynotinteriordesign.com: qué se ha mejorado, con qué resultados medidos y qué queda pendiente.</p>
 </div>
 <div class="cover-shots">
-  <figure class="shot-desk"><div class="bar3"><i></i><i></i><i></i><span>retuertographic.github.io/whynot</span></div><img src="assets/home-desktop.jpg" alt="Página de inicio de la nueva web"></figure>
+  <figure class="shot-desk"><div class="bar3"><i></i><i></i><i></i><span>whynot.retuertographicdesign.com</span></div><img src="assets/home-desktop.jpg" alt="Página de inicio de la nueva web"></figure>
   <figure class="shot-mob"><img src="assets/home-mobile.jpg" alt="Nueva web en móvil"></figure>
 </div>
 <div class="cover-bottom">
@@ -146,8 +146,8 @@ ol.steps li::before { content: counter(s); position: absolute; left: 0; top: -.4
 <p class="intro">La web original ya está bien construida: ligera, rápida en escritorio y con buenas cabeceras de seguridad. Su punto débil es que <b>todo el contenido se crea con JavaScript en el navegador</b>: lo que reciben Google, las inteligencias artificiales y las redes sociales es una página vacía. La nueva web conserva el diseño y los textos <b>idénticos</b> —comparados píxel a píxel en escritorio y móvil— y entrega la página completa desde el primer byte, más ligera y más rápida en móvil.</p>
 <div class="kpis">
   <div class="kpi"><b>100 %</b><span>del contenido legible sin JavaScript<br>(antes 0 %)</span></div>
-  <div class="kpi"><b>3×</b><span>más rápida en móvil en mostrar el contenido principal (LCP)</span></div>
-  <div class="kpi"><b>−45 %</b><span>de peso total de la página<br>(−40 % en móvil)</span></div>
+  <div class="kpi"><b>2,5×</b><span>más rápida en mostrar el contenido principal (LCP), en escritorio y en móvil</span></div>
+  <div class="kpi"><b>−44 %</b><span>de peso total de la página<br>(−39 % en móvil)</span></div>
   <div class="kpi"><b>−97 %</b><span>de JavaScript<br>(75 → 2 KB)</span></div>
 </div>
 <div class="cols2">
@@ -155,7 +155,7 @@ ol.steps li::before { content: counter(s); position: absolute; left: 0; top: -.4
     <h3>Lo más relevante</h3>
     <ul class="ticks">
       <li>Google, ChatGPT, Perplexity y las redes leen <b>todo el texto, precios y preguntas frecuentes</b> sin ejecutar código.</li>
-      <li>En móvil, el contenido principal aparece en <b>0,56 s</b> frente a 1,69 s, y la página no se mueve al cargar (CLS 0).</li>
+      <li>En móvil, el contenido principal aparece en <b>0,66 s</b> frente a 1,69 s, y la página no se mueve al cargar (CLS 0).</li>
       <li>Al compartir el enlace aparece una <b>imagen de marca</b> (antes, ninguna).</li>
       <li><b>Datos estructurados</b> de servicios con precios, Kate, el libro y las FAQ.</li>
       <li>Archivos para IA (<b>llms.txt</b>) y página 404 real.</li>
@@ -167,34 +167,35 @@ ol.steps li::before { content: counter(s); position: absolute; left: 0; top: -.4
     <ul>
       <li>Escritorio 1440×900 y móvil 390×844 con red (1,6 Mbit/s, 150 ms) y CPU limitadas.</li>
       <li>Tres pases; se muestra la mediana.</li>
-      <li>Nueva web: build de producción en servidor local (GitHub Pages pendiente de activar).</li>
+      <li>Ambas versiones en su URL pública (la nueva en GitHub Pages).</li>
     </ul>
-    <p class="note">Datos orientativos de laboratorio, no métricas de visitas reales. En escritorio ambas versiones cargan en menos de 0,3 s.</p>
+    <p class="note">Datos orientativos de laboratorio, no métricas de visitas reales.</p>
   </div>
 </div>
 </div><footer class="pf"><span>Retuerto Graphic Design · Ricardo Retuerto Barrera | Spain-Germany | 0034 922 971 723 · 0049 30 31878629 · retuertographicdesign.com</span><b>02</b></footer></section>
 <section class="page"><header class="ph"><img src="assets/rgd-logo.png" alt="Retuerto Graphic Design"><span>Informe de mejoras · Web WhyNot Interior Design</span></header><div class="pc">
 <p class="eyebrow">02 · Rendimiento</p>
 <h2>Velocidad y peso</h2>
-<p class="intro">El <b>LCP</b> mide cuánto tarda en verse el contenido principal; Google considera buena una experiencia de 2,5 s o menos. Las dos versiones cumplen, pero en móvil la nueva lo hace tres veces antes.</p>
+<p class="intro">El <b>LCP</b> mide cuánto tarda en verse el contenido principal; Google considera buena una experiencia de 2,5 s o menos. Las dos versiones cumplen, pero la nueva lo hace 2,5 veces antes.</p>
 <div class="legend"><span><i class="sw o"></i>Versión original</span><span><i class="sw n"></i>Nueva web</span></div>
-<h4 class="chart-title">Tiempos de carga en móvil (red limitada), en segundos · menos es mejor</h4><div class="chart"><div class="chart-plot"><div class="chart-grid"><span style="left:0.00%"><i>0 s</i></span><span style="left:18.18%"><i>0,5 s</i></span><span style="left:36.36%"><i>1 s</i></span><span style="left:54.55%"><i>1,5 s</i></span><span style="left:72.73%"><i>2 s</i></span><span style="left:90.91%"><i>2,5 s</i></span></div><div class="chart-th" style="left:calc(38mm + (100% - 38mm) * 0.9091)"><b>Umbral Google LCP 2,5 s</b></div><div class="chart-row"><div class="chart-label"><strong>Primer contenido</strong> (FCP)</div><div class="chart-bars"><div class="bar o" style="width:35.27%"></div><span class="val" style="left:35.27%">0,97 s</span><div class="bar n" style="width:14.18%"></div><span class="val n" style="left:14.18%;top:13px">0,39 s</span></div></div><div class="chart-row"><div class="chart-label"><strong>Contenido principal</strong> (LCP)</div><div class="chart-bars"><div class="bar o" style="width:61.45%"></div><span class="val" style="left:61.45%">1,69 s</span><div class="bar n" style="width:20.36%"></div><span class="val n" style="left:20.36%;top:13px">0,56 s</span></div></div></div></div><h4 class="chart-title">Peso total descargado al recorrer la página, en MB · menos es mejor</h4><div class="chart"><div class="chart-plot"><div class="chart-grid"><span style="left:0.00%"><i>0 MB</i></span><span style="left:31.25%"><i>0,5 MB</i></span><span style="left:62.50%"><i>1 MB</i></span><span style="left:93.75%"><i>1,5 MB</i></span></div><div class="chart-row"><div class="chart-label"><strong>Página completa</strong> escritorio</div><div class="chart-bars"><div class="bar o" style="width:91.25%"></div><span class="val" style="left:91.25%">1,46 MB</span><div class="bar n" style="width:50.62%"></div><span class="val n" style="left:50.62%;top:13px">0,81 MB</span></div></div><div class="chart-row"><div class="chart-label"><strong>Página completa</strong> móvil</div><div class="chart-bars"><div class="bar o" style="width:71.25%"></div><span class="val" style="left:71.25%">1,14 MB</span><div class="bar n" style="width:43.12%"></div><span class="val n" style="left:43.12%;top:13px">0,69 MB</span></div></div><div class="chart-row"><div class="chart-label"><strong>Carga inicial</strong> escritorio</div><div class="chart-bars"><div class="bar o" style="width:85.00%"></div><span class="val" style="left:85.00%">1,36 MB</span><div class="bar n" style="width:48.12%"></div><span class="val n" style="left:48.12%;top:13px">0,77 MB</span></div></div><div class="chart-row"><div class="chart-label"><strong>Carga inicial</strong> móvil</div><div class="chart-bars"><div class="bar o" style="width:41.25%"></div><span class="val" style="left:41.25%">0,66 MB</span><div class="bar n" style="width:27.50%"></div><span class="val n" style="left:27.50%;top:13px">0,44 MB</span></div></div></div></div><h4 class="chart-title">JavaScript descargado, en KB · menos es mejor</h4><div class="chart"><div class="chart-plot"><div class="chart-grid"><span style="left:0.00%"><i>0 KB</i></span><span style="left:25.00%"><i>20 KB</i></span><span style="left:50.00%"><i>40 KB</i></span><span style="left:75.00%"><i>60 KB</i></span><span style="left:100.00%"><i>80 KB</i></span></div><div class="chart-row"><div class="chart-label"><strong>JavaScript</strong> todas las pantallas</div><div class="chart-bars"><div class="bar o" style="width:93.75%"></div><span class="val" style="left:93.75%">75 KB</span><div class="bar n" style="width:2.50%"></div><span class="val n" style="left:2.50%;top:13px">2 KB</span></div></div></div></div></div><footer class="pf"><span>Retuerto Graphic Design · Ricardo Retuerto Barrera | Spain-Germany | 0034 922 971 723 · 0049 30 31878629 · retuertographicdesign.com</span><b>03</b></footer></section>
+<h4 class="chart-title">Tiempos de carga en móvil (red limitada), en segundos · menos es mejor</h4><div class="chart"><div class="chart-plot"><div class="chart-grid"><span style="left:0.00%"><i>0 s</i></span><span style="left:18.18%"><i>0,5 s</i></span><span style="left:36.36%"><i>1 s</i></span><span style="left:54.55%"><i>1,5 s</i></span><span style="left:72.73%"><i>2 s</i></span><span style="left:90.91%"><i>2,5 s</i></span></div><div class="chart-th" style="left:calc(38mm + (100% - 38mm) * 0.9091)"><b>Umbral Google LCP 2,5 s</b></div><div class="chart-row"><div class="chart-label"><strong>Primer contenido</strong> (FCP)</div><div class="chart-bars"><div class="bar o" style="width:35.27%"></div><span class="val" style="left:35.27%">0,97 s</span><div class="bar n" style="width:16.36%"></div><span class="val n" style="left:16.36%;top:13px">0,45 s</span></div></div><div class="chart-row"><div class="chart-label"><strong>Contenido principal</strong> (LCP)</div><div class="chart-bars"><div class="bar o" style="width:61.45%"></div><span class="val" style="left:61.45%">1,69 s</span><div class="bar n" style="width:24.00%"></div><span class="val n" style="left:24.00%;top:13px">0,66 s</span></div></div></div></div><h4 class="chart-title">Peso total descargado al recorrer la página, en MB · menos es mejor</h4><div class="chart"><div class="chart-plot"><div class="chart-grid"><span style="left:0.00%"><i>0 MB</i></span><span style="left:31.25%"><i>0,5 MB</i></span><span style="left:62.50%"><i>1 MB</i></span><span style="left:93.75%"><i>1,5 MB</i></span></div><div class="chart-row"><div class="chart-label"><strong>Página completa</strong> escritorio</div><div class="chart-bars"><div class="bar o" style="width:91.25%"></div><span class="val" style="left:91.25%">1,46 MB</span><div class="bar n" style="width:51.25%"></div><span class="val n" style="left:51.25%;top:13px">0,82 MB</span></div></div><div class="chart-row"><div class="chart-label"><strong>Página completa</strong> móvil</div><div class="chart-bars"><div class="bar o" style="width:71.25%"></div><span class="val" style="left:71.25%">1,14 MB</span><div class="bar n" style="width:43.75%"></div><span class="val n" style="left:43.75%;top:13px">0,70 MB</span></div></div><div class="chart-row"><div class="chart-label"><strong>Carga inicial</strong> escritorio</div><div class="chart-bars"><div class="bar o" style="width:85.00%"></div><span class="val" style="left:85.00%">1,36 MB</span><div class="bar n" style="width:48.75%"></div><span class="val n" style="left:48.75%;top:13px">0,78 MB</span></div></div><div class="chart-row"><div class="chart-label"><strong>Carga inicial</strong> móvil</div><div class="chart-bars"><div class="bar o" style="width:41.25%"></div><span class="val" style="left:41.25%">0,66 MB</span><div class="bar n" style="width:27.50%"></div><span class="val n" style="left:27.50%;top:13px">0,44 MB</span></div></div></div></div><h4 class="chart-title">JavaScript descargado, en KB · menos es mejor</h4><div class="chart"><div class="chart-plot"><div class="chart-grid"><span style="left:0.00%"><i>0 KB</i></span><span style="left:25.00%"><i>20 KB</i></span><span style="left:50.00%"><i>40 KB</i></span><span style="left:75.00%"><i>60 KB</i></span><span style="left:100.00%"><i>80 KB</i></span></div><div class="chart-row"><div class="chart-label"><strong>JavaScript</strong> todas las pantallas</div><div class="chart-bars"><div class="bar o" style="width:93.75%"></div><span class="val" style="left:93.75%">75 KB</span><div class="bar n" style="width:2.50%"></div><span class="val n" style="left:2.50%;top:13px">2 KB</span></div></div></div></div></div><footer class="pf"><span>Retuerto Graphic Design · Ricardo Retuerto Barrera | Spain-Germany | 0034 922 971 723 · 0049 30 31878629 · retuertographicdesign.com</span><b>03</b></footer></section>
 <section class="page"><header class="ph"><img src="assets/rgd-logo.png" alt="Retuerto Graphic Design"><span>Informe de mejoras · Web WhyNot Interior Design</span></header><div class="pc">
 <p class="eyebrow">02 · Rendimiento</p>
 <h2>Datos completos y qué se ha optimizado</h2>
 <table class="data">
 <thead><tr><th>Medida</th><th>Escritorio</th><th>Móvil</th></tr></thead>
 <tbody>
-<tr><th>Peso total (página recorrida)</th><td>1,46 → <b>0,81 MB</b></td><td>1,14 → <b>0,69 MB</b></td></tr>
-<tr><th>Peso de la carga inicial</th><td>1,36 → <b>0,77 MB</b></td><td>0,66 → <b>0,44 MB</b></td></tr>
-<tr><th>Vídeo del encabezado</th><td>797 → <b>524 KB</b></td><td>475 → <b>362 KB</b></td></tr>
-<tr><th>Imágenes</th><td>546 → <b>237 KB</b></td><td>546 → <b>277 KB</b></td></tr>
+<tr><th>Peso total (página recorrida)</th><td>1,46 → <b>0,82 MB</b></td><td>1,14 → <b>0,70 MB</b></td></tr>
+<tr><th>Peso de la carga inicial</th><td>1,36 → <b>0,78 MB</b></td><td>0,66 → <b>0,44 MB</b></td></tr>
+<tr><th>Vídeo del encabezado</th><td>797 → <b>525 KB</b></td><td>475 → <b>363 KB</b></td></tr>
+<tr><th>Imágenes</th><td>546 → <b>241 KB</b></td><td>546 → <b>280 KB</b></td></tr>
 <tr><th>JavaScript</th><td>75 → <b>2 KB</b></td><td>75 → <b>2 KB</b></td></tr>
-<tr><th>Primer contenido (FCP)</th><td>0,23 s → <b>&lt; 0,1 s*</b></td><td>0,97 → <b>0,39 s</b></td></tr>
-<tr><th>Contenido principal (LCP)</th><td>0,29 s → <b>&lt; 0,1 s*</b></td><td>1,69 → <b>0,56 s</b></td></tr>
+<tr><th>Respuesta del servidor (TTFB)</th><td>0,07 → <b>0,05 s</b></td><td>0,17 → <b>0,21 s</b></td></tr>
+<tr><th>Primer contenido (FCP)</th><td>0,23 → <b>0,12 s</b></td><td>0,97 → <b>0,45 s</b></td></tr>
+<tr><th>Contenido principal (LCP)</th><td>0,29 → <b>0,12 s</b></td><td>1,69 → <b>0,66 s</b></td></tr>
 <tr><th>Estabilidad visual (CLS)</th><td>0,000 → <b>0,000</b></td><td>0,025 → <b>0,000</b></td></tr>
 </tbody></table>
-<p class="tablenote">Original → nueva web. Mediana de tres pases. * Servidor local: en escritorio el tiempo de respuesta no es comparable; se medirá de nuevo en la URL pública.</p>
+<p class="tablenote">Original → nueva web. Mediana de tres pases, medidas en las URL públicas. Umbrales de Google: LCP ≤ 2,5 s y CLS ≤ 0,1.</p>
 <div class="cards">
   <div class="card"><h3>HTML completo</h3><p>La página se genera al publicar y llega entera en una sola petición de 11 KB con los estilos incluidos.</p></div>
   <div class="card"><h3>Sin framework</h3><p>Se elimina React del navegador; un script propio de 2 KB hace el vídeo y el visor de imágenes (flechas, teclado y deslizar).</p></div>
@@ -235,7 +236,7 @@ ol.steps li::before { content: counter(s); position: absolute; left: 0; top: -.4
 <p class="eyebrow mt">05 · Próximos pasos</p>
 <h2>Pendiente</h2>
 <ol class="steps">
-  <li><b>Publicación.</b> Activar GitHub Pages en el repositorio y repetir las mediciones sobre la URL pública.</li>
+  <li><b>Subdominio.</b> Añadir en el DNS un registro CNAME <b>whynot → retuertographic.github.io</b> y fijar el dominio en GitHub Pages.</li>
   <li><b>Dominio y cabeceras.</b> Publicar en el Cloudflare actual de whynotinteriordesign.com (Cloudflare Pages) para conservar sus cabeceras de seguridad (CSP) y la caché larga; GitHub Pages solo aplica HTTPS.</li>
   <li><b>Aviso legal y privacidad.</b> El original indica "coming soon"; la LSSI-CE exige aviso legal con los datos del titular. Redactarlo con los datos de Kate.</li>
   <li><b>Analítica.</b> Si se quieren medir visitas, usar una herramienta sin cookies o añadir aviso de consentimiento.</li>
