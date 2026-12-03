@@ -15,7 +15,7 @@ export default function NotFound() {
             <p className="label text-white/70">Error 404</p>
             <h1 className="display mt-6 text-4xl sm:text-5xl lg:text-7xl">This room doesn’t exist.</h1>
             <p className="mt-6 max-w-xl text-white/80">The page you were looking for isn’t here.</p>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="cta-group mt-8">
               <a href={home} className="btn-light">
                 Back to the home page
               </a>

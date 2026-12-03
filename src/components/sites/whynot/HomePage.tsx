@@ -1,5 +1,6 @@
 import { Container } from "./Container";
 import { HeroMedia, Lightbox, ZoomButton } from "./Interactive";
+import { FloatingContact } from "./FloatingContact";
 import { Wordmark } from "./Logo";
 import { Picture } from "./Picture";
 import {
@@ -35,26 +36,25 @@ function SectionIntro({ label, title }: { label: string; title: string }) {
 export function SiteHeader({ base = "" }: { base?: string }) {
   return (
     <header className="border-b border-ink/10 bg-white">
-      <Container className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-4">
+      <Container className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-3 md:flex-nowrap md:py-4">
         <a href={`${base}#top`} className="flex items-center gap-3" aria-label="WhyNot Interior Design, back to the top">
           <Wordmark />
         </a>
-        <nav aria-label="Main">
-          <ul className="label flex flex-wrap items-center gap-x-6 gap-y-2">
+        {/* Phones: logo + Contact on the first row, the links spread across the second. */}
+        <nav aria-label="Main" className="order-last w-full md:order-none md:ml-auto md:w-auto">
+          <ul className="label -mx-2 flex items-center justify-between md:mx-0 md:justify-end md:gap-x-6">
             {nav.map((n) => (
               <li key={n.href}>
-                <a href={`${base}${n.href}`} className="link">
+                <a href={`${base}${n.href}`} className="link inline-block px-2 py-2.5 md:px-0 md:py-1">
                   {n.label}
                 </a>
               </li>
             ))}
-            <li>
-              <a href={`${base}#contact`} className="btn-dark">
-                Contact
-              </a>
-            </li>
           </ul>
         </nav>
+        <a href={`${base}#contact`} className="btn-dark min-h-10 shrink-0 md:min-h-12">
+          Contact
+        </a>
       </Container>
     </header>
   );
@@ -63,7 +63,8 @@ export function SiteHeader({ base = "" }: { base?: string }) {
 export function SiteFooter() {
   return (
     <footer className="border-t border-ink/10 bg-white">
-      <Container className="flex flex-wrap items-start justify-between gap-8 py-10">
+      {/* Extra bottom space so the floating contact bar never covers the footer. */}
+      <Container className="flex flex-wrap items-start justify-between gap-8 pt-10 pb-[calc(2.5rem+4.75rem+env(safe-area-inset-bottom))] sm:pb-28">
         <div>
           <div className="flex items-center gap-3">
             <Wordmark />
@@ -108,7 +109,7 @@ export function HomePage() {
                 I’m Kate, an interior designer in Tenerife. I make homes and rental villas look finished and warm. Send
                 me your room, or let’s work together.
               </p>
-              <div className="mt-8 flex flex-wrap items-center gap-4">
+              <div className="cta-group mt-8">
                 <a href={INSTAGRAM_DM_URL} className="btn-light" {...external}>
                   Send me your room
                 </a>
@@ -161,7 +162,7 @@ export function HomePage() {
               <p className="mt-3 max-w-2xl text-sm text-ink/70">
                 A free makeover covers one view of one room. For a concept for the whole room, book a private makeover.
               </p>
-              <div className="mt-8 flex flex-wrap items-center gap-4">
+              <div className="cta-group mt-8">
                 <a href={INSTAGRAM_DM_URL} className="btn-dark" {...external}>
                   Send me your room
                 </a>
@@ -246,7 +247,7 @@ export function HomePage() {
                 </p>
                 <hr className="mt-8 border-ink/10" />
                 <p className="pill mt-6">Coming soon on Amazon</p>
-                <div className="mt-6 flex flex-wrap items-center gap-4">
+                <div className="cta-group mt-6">
                   <a href={BOOK_HREF} className="btn-dark">
                     Tell me when it’s out
                   </a>
@@ -303,7 +304,13 @@ export function HomePage() {
             <div className="mt-10 max-w-3xl space-y-3">
               {faq.map((f) => (
                 <details key={f.q} className="card group p-5 md:p-6">
-                  <summary className="cursor-pointer list-none text-lg font-medium marker:content-none">{f.q}</summary>
+                  <summary className="flex cursor-pointer list-none items-start justify-between gap-4 text-lg font-medium marker:content-none [&::-webkit-details-marker]:hidden">
+                    {f.q}
+                    <span
+                      aria-hidden="true"
+                      className="relative mt-1.5 size-4 shrink-0 before:absolute before:top-1/2 before:left-0 before:h-px before:w-4 before:bg-ink after:absolute after:top-0 after:left-1/2 after:h-4 after:w-px after:bg-ink after:transition-transform group-open:after:scale-y-0"
+                    />
+                  </summary>
                   <p className="mt-3 text-ink/80">{f.a}</p>
                 </details>
               ))}
@@ -318,7 +325,7 @@ export function HomePage() {
               <p className="mt-4 max-w-2xl text-ink/80">
                 Based in Tenerife, working with clients worldwide. Write to me wherever is easiest.
               </p>
-              <div className="mt-8 flex flex-wrap items-center gap-4">
+              <div className="cta-group mt-8">
                 <a href={WHATSAPP_HREF} className="btn-dark" {...external}>
                   WhatsApp {WHATSAPP_DISPLAY}
                 </a>
@@ -334,6 +341,7 @@ export function HomePage() {
         </section>
       </main>
       <SiteFooter />
+      <FloatingContact />
       <Lightbox />
     </>
   );

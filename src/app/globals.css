@@ -32,6 +32,7 @@
   a {
     -webkit-tap-highlight-color: transparent;
   }
+
   :focus-visible {
     outline: 2px solid var(--color-ink);
     outline-offset: 2px;
@@ -74,6 +75,37 @@
   }
   .btn-outline-dark {
     @apply btn-base border border-white/50 text-white hover:bg-white/10;
+  }
+  /* Button groups: full-width, equal buttons on phones; inline from 640px. */
+  .cta-group {
+    @apply flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4;
+  }
+  .cta-group > * {
+    @apply w-full sm:w-auto;
+  }
+  /* Floating contact bar: hidden until site.js reveals it after the hero. */
+  .floatbar {
+    transform: translateY(calc(100% + 2rem));
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      transform 0.3s ease,
+      opacity 0.3s ease,
+      visibility 0s linear 0.3s;
+  }
+  .floatbar[data-visible] {
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+    transition:
+      transform 0.3s ease,
+      opacity 0.3s ease;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .floatbar,
+    .floatbar[data-visible] {
+      transition: none;
+    }
   }
   .link {
     @apply underline decoration-ink/40 underline-offset-4 hover:decoration-ink;

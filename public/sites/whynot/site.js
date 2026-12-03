@@ -31,7 +31,27 @@
   if (document.readyState === "complete") whenIdle(startVideo);
   else window.addEventListener("load", function () { whenIdle(startVideo); }, { once: true });
 
-  // 2. Lightbox
+  // 2. Floating contact bar: visible once the hero has scrolled out of view.
+  var bar = document.getElementById("floating-contact");
+  var heroSection = document.getElementById("top");
+  if (bar && heroSection && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      var past = !entries[0].isIntersecting;
+      if (past) bar.setAttribute("data-visible", ""); else bar.removeAttribute("data-visible");
+    }, { rootMargin: "-80px 0px 0px 0px" }).observe(heroSection);
+  } else if (bar) {
+    bar.setAttribute("data-visible", "");
+  }
+  var toTop = bar && bar.querySelector("[data-to-top]");
+  if (toTop) toTop.addEventListener("click", function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: mq("(prefers-reduced-motion: reduce)") ? "auto" : "smooth" });
+    history.replaceState(null, "", location.pathname + location.search);
+    var first = document.querySelector("header a");
+    if (first) first.focus({ preventScroll: true });
+  });
+
+  // 3. Lightbox
   var dlg = document.getElementById("lightbox");
   var dataEl = document.getElementById("lightbox-data");
   if (!dlg || !dataEl || !dlg.showModal) return;
