@@ -3,7 +3,7 @@ import { HeroMedia, Lightbox, ZoomButton } from "./Interactive";
 import { FloatingContact } from "./FloatingContact";
 import { Wordmark } from "./Logo";
 import { Picture } from "./Picture";
-import { EMAIL, INSTAGRAM_DM_URL, INSTAGRAM_HANDLE, INSTAGRAM_URL, WHATSAPP_DISPLAY, external, mailtoLink } from "./data";
+import { EMAIL, INSTAGRAM_DM_URL, INSTAGRAM_HANDLE, INSTAGRAM_URL, WHATSAPP_DISPLAY, external } from "./data";
 import { type Locale, content, localeHref, locales } from "./content";
 
 function SectionIntro({ label, title }: { label: string; title: string }) {
@@ -55,7 +55,7 @@ export function SiteHeader({ locale, base = "" }: { locale: Locale; base?: strin
         </nav>
         <div className="flex shrink-0 items-center gap-2 md:gap-5">
           <LanguageSwitch locale={locale} />
-          <a href={`${base}#contact`} className="btn-dark min-h-10 shrink-0 px-4 md:min-h-12 md:px-5">
+          <a href={t.links.whatsapp} className="btn-dark min-h-10 shrink-0 px-4 md:min-h-12 md:px-5" {...external}>
             {t.ui.contact}
           </a>
         </div>
@@ -116,7 +116,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                 <a href={INSTAGRAM_DM_URL} className="btn-light" {...external}>
                   {t.hero.sendRoom}
                 </a>
-                <a href="#contact" className="btn-outline-dark">
+                <a href={t.links.work} className="btn-outline-dark" {...external}>
                   {t.hero.workWithMe}
                 </a>
               </div>
@@ -144,7 +144,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                   <h3 className="text-xl font-medium">{s.title}</h3>
                   <p className="mt-3 flex-1 text-ink/80">{s.text}</p>
                   <p className="mt-6 font-medium">{s.price}</p>
-                  <a href={mailtoLink(`${t.servicesIntro.subject}: ${s.title}`)} className="btn-outline mt-4">
+                  <a href={t.links.service(s.title)} className="btn-outline mt-4" {...external}>
                     {t.servicesIntro.ask}
                   </a>
                 </li>
@@ -243,7 +243,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                 <hr className="mt-8 border-ink/10" />
                 <p className="pill mt-6">{t.book.soon}</p>
                 <div className="cta-group mt-6">
-                  <a href={t.links.book} className="btn-dark">
+                  <a href={t.links.book} className="btn-dark" {...external}>
                     {t.book.notify}
                   </a>
                 </div>
@@ -273,7 +273,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                 </p>
               ))}
               <p className="mt-8">
-                <a href="#contact" className="btn-dark">
+                <a href={t.links.whatsapp} className="btn-dark" {...external}>
                   {t.about.cta}
                 </a>
               </p>

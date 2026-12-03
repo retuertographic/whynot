@@ -70,7 +70,7 @@ const en = {
     "Based in Tenerife",
     "Working worldwide",
   ],
-  servicesIntro: { label: "Services", title: "How I can help", ask: "Ask about this", subject: "Enquiry" },
+  servicesIntro: { label: "Services", title: "How I can help", ask: "Ask about this" },
   services: [
     {
       title: "Private online makeover",
@@ -129,7 +129,7 @@ const en = {
     click: "Click to look inside",
     soon: "Coming soon on Amazon",
     notify: "Tell me when it’s out",
-    notifyNote: "This opens an email to me. I’ll use your address only to tell you when the book is out.",
+    notifyNote: "This opens WhatsApp with a message to me. I’ll use your number only to tell you when the book is out.",
     coverAlt: "The Expensive Look by Kate WhyNot, book cover",
     spreadsAlt: "The Expensive Look: book and inside pages with diagrams and before/after examples",
   },
@@ -153,7 +153,7 @@ const en = {
     },
     {
       q: "When is the book out?",
-      a: "The Expensive Look is coming soon on Amazon. I don’t have a date yet. Send me an email and I’ll tell you when it’s out.",
+      a: "The Expensive Look is coming soon on Amazon. I don’t have a date yet. Send me a WhatsApp and I’ll tell you when it’s out.",
     },
     {
       q: "How much does a design project cost?",
@@ -170,9 +170,12 @@ const en = {
     text: "Based in Tenerife, working with clients worldwide. Write to me wherever is easiest.",
   },
   links: {
-    whatsapp: whatsappLink("Hello Kate, I found you through your website."),
+    whatsapp: whatsappLink("Hello Kate, I found you through your website and I’d like to talk about my space."),
+    work: whatsappLink("Hello Kate, I’d like to work with you on my space. Could you tell me how we can start?"),
+    service: (title: string) =>
+      whatsappLink(`Hello Kate, I’m interested in the “${title}” service. Could you tell me more?`),
     email: mailtoLink("Enquiry from the website"),
-    book: mailtoLink("Tell me when The Expensive Look is out"),
+    book: whatsappLink("Hello Kate, please let me know when your book The Expensive Look is out."),
   },
   notFound: {
     title: "Page not found · WhyNot Interior Design",
@@ -242,7 +245,7 @@ const es: Content = {
     "Con base en Tenerife",
     "Trabajo en todo el mundo",
   ],
-  servicesIntro: { label: "Servicios", title: "Cómo puedo ayudarte", ask: "Pregúntame por esto", subject: "Consulta" },
+  servicesIntro: { label: "Servicios", title: "Cómo puedo ayudarte", ask: "Pregúntame por esto" },
   services: [
     {
       title: "Makeover online privado",
@@ -301,7 +304,7 @@ const es: Content = {
     click: "Haz clic para ver el interior",
     soon: "Muy pronto en Amazon",
     notify: "Avísame cuando salga",
-    notifyNote: "Se abrirá un email para mí. Solo usaré tu dirección para avisarte cuando salga el libro.",
+    notifyNote: "Se abrirá WhatsApp con un mensaje para mí. Solo usaré tu número para avisarte cuando salga el libro.",
     coverAlt: "The Expensive Look, de Kate WhyNot, portada del libro",
     spreadsAlt: "The Expensive Look: el libro y páginas interiores con diagramas y ejemplos de antes y después",
   },
@@ -325,7 +328,7 @@ const es: Content = {
     },
     {
       q: "¿Cuándo sale el libro?",
-      a: "The Expensive Look saldrá muy pronto en Amazon. Todavía no tengo fecha. Envíame un email y te avisaré cuando salga.",
+      a: "The Expensive Look saldrá muy pronto en Amazon. Todavía no tengo fecha. Escríbeme por WhatsApp y te avisaré cuando salga.",
     },
     {
       q: "¿Cuánto cuesta un proyecto de diseño?",
@@ -342,9 +345,11 @@ const es: Content = {
     text: "Con base en Tenerife, trabajo con clientes de todo el mundo. Escríbeme por donde te resulte más cómodo.",
   },
   links: {
-    whatsapp: whatsappLink("Hola Kate, te he encontrado a través de tu web."),
+    whatsapp: whatsappLink("Hola Kate, te he encontrado a través de tu web y me gustaría hablar de mi espacio."),
+    work: whatsappLink("Hola Kate, me gustaría trabajar contigo en mi espacio. ¿Me cuentas cómo empezamos?"),
+    service: (title: string) => whatsappLink(`Hola Kate, me interesa el servicio «${title}». ¿Me cuentas más?`),
     email: mailtoLink("Consulta desde la web"),
-    book: mailtoLink("Avísame cuando salga The Expensive Look"),
+    book: whatsappLink("Hola Kate, avísame cuando salga tu libro The Expensive Look, por favor."),
   },
   notFound: {
     title: "Página no encontrada · WhyNot Interior Design",
