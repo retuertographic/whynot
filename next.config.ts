@@ -13,7 +13,7 @@ const nextConfig: NextConfig = {
     ? { output: "export", basePath, trailingSlash: true, images: { unoptimized: true } }
     : { output: "standalone" }),
   // ~5 KB of CSS (gzip): inline it so the first paint needs no extra request.
-  experimental: { inlineCss: true },
+  experimental: { inlineCss: true, globalNotFound: true },
 };
 
 export default nextConfig;

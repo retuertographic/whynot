@@ -1,5 +1,6 @@
 import { ArrowUp, Mail } from "lucide-react";
-import { EMAIL_HREF, WHATSAPP_HREF, external } from "./data";
+import { external } from "./data";
+import { type Locale, content } from "./content";
 
 function WhatsAppIcon({ className = "" }: { className?: string }) {
   return (
@@ -13,24 +14,25 @@ function WhatsAppIcon({ className = "" }: { className?: string }) {
  * Contact bar that follows the scroll once the hero is out of view (shown by site.js).
  * Phones: full-width bar at the bottom. Larger screens: a pill in the bottom-right corner.
  */
-export function FloatingContact() {
+export function FloatingContact({ locale }: { locale: Locale }) {
+  const t = content[locale];
   return (
     <div
       id="floating-contact"
       role="region"
-      aria-label="Quick contact"
+      aria-label={t.ui.quickContact}
       className="floatbar fixed inset-x-0 bottom-0 z-40 border-t border-ink/10 bg-white/95 px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-4px_20px_rgb(0_0_0/0.06)] backdrop-blur sm:inset-x-auto sm:right-6 sm:bottom-6 sm:rounded-2xl sm:border sm:p-2 sm:shadow-[0_8px_30px_rgb(0_0_0/0.12)]"
     >
       <div className="flex items-stretch gap-2">
-        <a href={WHATSAPP_HREF} className="btn-dark min-h-11 flex-1 gap-2 px-3 whitespace-nowrap [overflow-wrap:normal] sm:flex-none sm:px-5" {...external}>
+        <a href={t.links.whatsapp} className="btn-dark min-h-11 flex-1 gap-2 px-3 whitespace-nowrap [overflow-wrap:normal] sm:flex-none sm:px-5" {...external}>
           <WhatsAppIcon className="size-4 shrink-0" />
           WhatsApp
         </a>
-        <a href={EMAIL_HREF} className="btn-outline min-h-11 flex-1 gap-2 px-3 whitespace-nowrap [overflow-wrap:normal] sm:flex-none sm:px-5">
+        <a href={t.links.email} className="btn-outline min-h-11 flex-1 gap-2 px-3 whitespace-nowrap [overflow-wrap:normal] sm:flex-none sm:px-5">
           <Mail className="size-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-          Email
+          {t.ui.email}
         </a>
-        <a href="#top" className="btn-outline min-h-11 w-11 shrink-0 px-0" aria-label="Back to the top" data-to-top="">
+        <a href="#top" className="btn-outline min-h-11 w-11 shrink-0 px-0" aria-label={t.ui.toTop} data-to-top="">
           <ArrowUp className="size-4" strokeWidth={1.75} aria-hidden="true" />
         </a>
       </div>

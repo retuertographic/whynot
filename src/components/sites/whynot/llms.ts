@@ -1,81 +1,77 @@
-import {
-  EMAIL,
-  INSTAGRAM_URL,
-  SITE_NAME,
-  SITE_URL,
-  WHATSAPP_DISPLAY,
-  bookInside,
-  faq,
-  glance,
-  services,
-} from "./data";
+import { EMAIL, INSTAGRAM_URL, SITE_NAME, SITE_URL, WHATSAPP_DISPLAY } from "./data";
+import { type Locale, content, locales } from "./content";
+import { absLocaleUrl } from "./structuredData";
 
 const contact = `- Email: ${EMAIL}
 - WhatsApp: ${WHATSAPP_DISPLAY}
 - Instagram: ${INSTAGRAM_URL}`;
 
+const en = content.en;
+
 export const llmsTxt = `# ${SITE_NAME}
 
-> Kate WhyNot is an interior designer based in Tenerife (Canary Islands, Spain) working with clients worldwide. Private online makeovers, full design projects, project supervision, rental villa styling and 3 free room makeovers every week on Instagram.
+> Kate WhyNot is an interior designer based in Tenerife (Canary Islands, Spain) working with clients worldwide. Private online makeovers, full design projects, project supervision, rental villa styling and 3 free room makeovers every week on Instagram. The website is available in English and Spanish.
 
 ## Pages
 
-- [Home](${SITE_URL}/): services and prices, free makeovers, the book "The Expensive Look", about Kate, FAQ and contact.
-- [Full text](${SITE_URL}/llms-full.txt): the complete text of the website.
+- [Home, English](${absLocaleUrl("en")}): services and prices, free makeovers, the book "The Expensive Look", about Kate, FAQ and contact.
+- [Inicio, español](${absLocaleUrl("es")}): the same page in Spanish.
+- [Full text](${SITE_URL}/llms-full.txt): the complete text of the website in both languages.
 
 ## Services
 
-${services.map((s) => `- ${s.title}: ${s.price}`).join("\n")}
+${en.services.map((s) => `- ${s.title}: ${s.price}`).join("\n")}
 
 ## Contact
 
 ${contact}
 `;
 
-export const llmsFullTxt = `# ${SITE_NAME} · Kate WhyNot, interior designer in Tenerife
+function fullText(locale: Locale) {
+  const t = content[locale];
+  return `# ${t.meta.title}
 
-Interior design · Tenerife · online worldwide
+URL: ${absLocaleUrl(locale)}
 
-## Why does your room still look unfinished?
+${t.ui.tagline}
 
-I’m Kate, an interior designer in Tenerife. I make homes and rental villas look finished and warm. Send me your room, or let’s work together.
+## ${t.hero.title}
 
-${glance.map((g) => `- ${g}`).join("\n")}
+${t.hero.text}
 
-## Services: how I can help
+${t.glance.map((g) => `- ${g}`).join("\n")}
 
-${services.map((s) => `### ${s.title}\n\n${s.text}\n\nPrice: ${s.price}`).join("\n\n")}
+## ${t.servicesIntro.label}: ${t.servicesIntro.title}
 
-## Free makeovers: want your room to be next?
+${t.services.map((s) => `### ${s.title}\n\n${s.text}\n\n${s.price}`).join("\n\n")}
 
-3 free room makeovers every week. I choose the rooms and show, step by step, what I would change and why. Send 3 photos to my Instagram DM with the word WHYNOT. I can’t choose every room, but I look at every one.
+## ${t.makeoversIntro.label}: ${t.makeoversIntro.title}
 
-A free makeover covers one view of one room. For a concept for the whole room, book a private makeover.
+${t.makeoversIntro.text}
 
-## The book: The Expensive Look
+${t.makeoversIntro.note}
 
-Five simple steps to make an ordinary room feel like it cost a fortune. The method I use with clients, with the exact numbers, diagrams and seven real rooms. Coming soon on Amazon.
+## ${t.book.label}: The Expensive Look
 
-Inside:
-${bookInside.map((b) => `- ${b}`).join("\n")}
+${t.book.lead} ${t.book.text} ${t.book.soon}.
 
-## The designer: hello, I’m Kate
+${t.book.inside}:
+${t.book.insideList.map((b) => `- ${b}`).join("\n")}
 
-Interior designer and founder of WHYNOT. Ukrainian, with 15 years in design and a background in Kyiv, now based in Tenerife, and with opinions on where your rug should end.
+## ${t.about.label}: ${t.about.title}
 
-Five years ago I left my whole life in Ukraine behind and started again in Tenerife: a new country, a new business, a reputation to build from scratch. My experience came with me.
+${[t.about.lead, ...t.about.paragraphs].join("\n\n")}
 
-Today I design private homes, interiors for residential developments and commercial spaces, and I collaborate with international manufacturers.
+## ${t.faqIntro.label}: ${t.faqIntro.title}
 
-My favourite part is finding the idea that makes everything fall into place. Sometimes it takes a renovation. Sometimes it takes moving one thing, and having the nerve to remove three others.
+${t.faq.map((f) => `### ${f.q}\n\n${f.a}`).join("\n\n")}
 
-## Questions: good to know
+## ${t.ui.contact}
 
-${faq.map((f) => `### ${f.q}\n\n${f.a}`).join("\n\n")}
-
-## Contact
-
-Based in Tenerife, working with clients worldwide.
+${t.contactSection.text}
 
 ${contact}
 `;
+}
+
+export const llmsFullTxt = locales.map(fullText).join("\n---\n\n");
